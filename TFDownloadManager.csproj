@@ -9,4 +9,9 @@
     <AssemblyName>TFDownloadManager</AssemblyName>
     <RootNamespace>TFDownloadManager</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The legacy starter project duplicates Program and MainForm. -->
+    <Compile Remove="src/**/*.cs" />
+  </ItemGroup>
 </Project>
