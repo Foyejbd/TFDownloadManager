@@ -1,48 +1,48 @@
-# TF Download Manager
+# TF Download Manager v0.3
 
-An IDM-inspired Windows download manager built with C# and .NET 8.
+IDM-inspired Windows download manager prototype built with C# and .NET 8 WinForms.
 
-## Project status
+## Included
 
-The repository now contains an initial WinForms application foundation. This is an early starter build, not yet a full IDM replacement.
+- HTTP/HTTPS downloads with a segmented range-download engine (up to 32 segments when the server supports byte ranges; desktop UI currently uses 16).
+- Segment checkpoint metadata stored beside incomplete files as `.tfpart` and `.tfpart.json`.
+- Resume support by re-adding the same URL and selecting the same destination, subject to matching URL, server validators, file length, and segment count.
+- Browser Native Messaging host and extension scaffolds for Chromium browsers and Firefox.
+- Browser media URL detection for direct audio/video sources and matching resource URLs.
+- Dark neon desktop UI, download queue display, progress, speed, pause/cancel, and Video Grabber handoff.
 
-## Requirements
+## Build the desktop app
 
-- Windows 10 or Windows 11
-- .NET 8 SDK
-- Visual Studio 2022 or the .NET CLI
-
-## Build and run
-
-From the repository root:
+Requires Windows 10/11 and the .NET 8 SDK.
 
 ```powershell
 dotnet restore
-dotnet build
-dotnet run --project src/TFDownloadManager/TFDownloadManager.csproj
+dotnet build -c Release
+dotnet run
 ```
 
-## Implemented in this starter
+Build the Native Messaging host separately:
 
-- WinForms desktop application with a dark purple/cyan interface
-- Add a direct HTTP or HTTPS download URL
-- Choose the destination file
-- Show transfer progress, received size, and approximate transfer rate
-- Cancel an active transfer
-- Write to a temporary `.tfdownload` file and move it to the final destination when complete
+```powershell
+dotnet build NativeHost/TFDownloadManager.NativeHost.csproj -c Release
+```
 
-## Not implemented yet
+## Browser integration
 
-- Pause/resume and restart recovery
-- Persistent download history or queue
-- Segmented/multi-connection downloads
-- Scheduling and speed limits
-- Browser extensions and Native Messaging for Chrome, Edge, Brave, Opera, and Firefox
-- Media detection or video grabbing
+- Chromium extension: `Browser/Chromium` (Chrome, Edge, Brave, Opera)
+- Firefox extension: `Browser/Firefox`
+- Native host name: `com.tfunlocker.tfdownloadmanager`
+- Installer script: `Installer/install-native-host.ps1`
 
-## Technical notes
+The installer requires the published native-host executable path and the actual extension IDs. Load the extension in browser developer mode for testing.
 
-The starter uses a normal HTTP response stream. Download speed depends on your connection and the remote server. Range-based segmented downloads require the server to support byte ranges. DRM-protected media is outside the scope of this project.
+## Important limitations
+
+This is an evolving prototype and has not been compiled or tested on Windows in this environment. Browser handoff is best-effort and needs thorough testing before public use. Browser downloads requiring cookies, authorization headers, POST bodies, signed URL renewal, or protected streams may not work. DRM and access-control bypass are not supported.
+
+The browser integration code can attempt to cancel a browser download after native-host acknowledgement. Test with non-critical downloads first. Do not rely on it for important files until the handoff protocol is validated.
+
+The desktop queue is currently in memory. SQLite history, automatic queue restoration after restart, scheduler, global bandwidth limiting, and production-grade authenticated browser request capture are not included yet.
 
 ## License
 
