@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "TF Download Manager Integration",
+  "version": "0.3.0",
+  "description": "Send browser downloads to TF Download Manager when the desktop app is running.",
+  "permissions": ["activeTab", "downloads", "nativeMessaging", "storage"],
+  "background": {"service_worker": "service-worker.js"},
+  "action": {"default_title": "TF Download Manager"},
+  "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["media-detector.js"], "run_at": "document_idle"}]
+}
