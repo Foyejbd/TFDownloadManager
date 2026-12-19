@@ -4,40 +4,45 @@ An IDM-inspired Windows download manager built with C# and .NET 8.
 
 ## Project status
 
-This repository is at the initial source-code stage. The current commit establishes the application structure and a working desktop download queue foundation. Browser extensions, Native Messaging, media detection, scheduling, and advanced segmented downloading are planned and are not yet implemented.
+The repository now contains an initial WinForms application foundation. This is an early starter build, not yet a full IDM replacement.
 
 ## Requirements
 
 - Windows 10 or Windows 11
 - .NET 8 SDK
-- Visual Studio 2022 (or the .NET CLI)
+- Visual Studio 2022 or the .NET CLI
 
-## Build
+## Build and run
+
+From the repository root:
 
 ```powershell
 dotnet restore
 dotnet build
-dotnet run --project src/TFDownloadManager
+dotnet run --project src/TFDownloadManager/TFDownloadManager.csproj
 ```
 
-## Current foundation
+## Implemented in this starter
 
-- Windows desktop application using WinForms
-- Add a download URL and choose an output folder
-- Download progress, transfer rate, pause, resume, and cancel controls
-- Persistent download queue using a local JSON store
+- WinForms desktop application with a dark purple/cyan interface
+- Add a direct HTTP or HTTPS download URL
+- Choose the destination file
+- Show transfer progress, received size, and approximate transfer rate
+- Cancel an active transfer
+- Write to a temporary `.tfdownload` file and move it to the final destination when complete
 
-## Roadmap
+## Not implemented yet
 
-- Reliable HTTP range-based segmented downloads where supported by the server
-- Restart recovery and download history
-- Queue scheduling and speed limits
-- Chrome, Edge, Brave, Opera, and Firefox integration through browser extensions and a Native Messaging host
-- Media URL detection for non-DRM media where legally permitted
+- Pause/resume and restart recovery
+- Persistent download history or queue
+- Segmented/multi-connection downloads
+- Scheduling and speed limits
+- Browser extensions and Native Messaging for Chrome, Edge, Brave, Opera, and Firefox
+- Media detection or video grabbing
 
-## Limitations
+## Technical notes
 
-Download speed depends on the network, remote server, and server-side throttling. Segmented downloading requires server support for byte ranges. DRM-protected streams are not supported. Browser integration is not included in this initial foundation.
+The starter uses a normal HTTP response stream. Download speed depends on your connection and the remote server. Range-based segmented downloads require the server to support byte ranges. DRM-protected media is outside the scope of this project.
 
 ## License
 
