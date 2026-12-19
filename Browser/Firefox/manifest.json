@@ -1,0 +1,12 @@
+{
+  "manifest_version": 2,
+  "name": "TF Download Manager Integration",
+  "version": "0.3.0",
+  "description": "Send browser downloads to TF Download Manager when the desktop app is running.",
+  "permissions": ["<all_urls>", "downloads", "nativeMessaging"],
+  "background": {"scripts": ["background.js"]},
+  "browser_specific_settings": {"gecko": {"id": "tfdm-integration@tfunlocker.com", "strict_min_version": "109.0"}},
+  "applications": {"gecko": {"id": "tfdm-integration@tfunlocker.com"}},
+  "browser_action": {"default_title": "TF Download Manager"},
+  "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["media-detector.js"], "run_at": "document_idle"}]
+}
